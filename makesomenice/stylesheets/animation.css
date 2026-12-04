@@ -1,0 +1,22 @@
+
+.master_volume {
+    margin: 14px 0 0;
+}
+
+.sequencer_panel .panel_header {
+    flex-wrap: wrap;
+}
+
+.pattern_angel {
+    flex: 0 1 152px;
+    margin-left: auto;
+    gap: 3px;
+}
+
+.pattern_angel select {
+    height: 34px;
+}
+
+.pattern_angel::after {
+    bottom: 15px;
+}

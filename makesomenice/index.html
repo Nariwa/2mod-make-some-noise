@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Make some noise.</title>
+
+    <link rel="stylesheet" href="stylesheets/layout.css">
+    <script src="javascripts/script.js" defer></script>
+    <script src="javascripts/mixer.js" defer></script>
+    <script src="javascripts/synthesizer.js" defer></script>
+    <script src="javascripts/sequencer.js" defer></script>
+</head>
+
+<body>
+    <div class="angels_background" aria-hidden="true">
+        <img class="background_angel background_angel_left" src="images/angel-left.svg" alt="" draggable="false">
+        <img class="background_angel background_angel_right" src="images/angel-right.svg" alt="" draggable="false">
+    </div>
+    <h1>MAKE SOME NOISE.</h1>
+
+    <main class="instrument">
+    <div class="panels">
+
+    <section class="panel noise_01" aria-labelledby="title_01">
+    <header class="panel_header">
+        <p class="badge">01</p>
+
+        <div>
+        <h2 id="title_01">noise_01</h2>
+        <p class="description">ENVELOPE / WAVE / FX</p>
+        </div>
+
+        <span class="status" aria-hidden="true"></span>
+    </header>
+
+    <div class="envelope">
+        <h3>01 / ENVELOPE</h3>
+        <label class="slider">
+        <span>Attack</span>
+        <output>0.50 s</output>
+        <input type="range" min="0" max="2" step="0.5" value="0.5" data-unit="s">
+        </label>
+
+        <label class="slider">
+        <span>Decay</span>
+        <output>0.50 s</output>
+        <input type="range" min="0" max="2" step="0.5" value="0.5" data-unit="s">
+        </label>
+
+        <label class="slider">
+        <span>Sustain</span>
+        <output>50 %</output>
+        <input type="range" min="0" max="100" step="25" value="50" data-unit="%">
+        </label>
+
+        <label class="slider">
+        <span>Release</span>
+        <output>1.25 s</output>
+        <input type="range" min="0" max="5" step="1.25" value="1.25" data-unit="s">
+        </label>
+    </div>
+
+    <div class="waveform">
+        <h3>02 / WAVEFORM</h3>
+
+    <div class="wave_buttons">
+        <button type="button" class="sine" data-wave="sine" aria-pressed="false">
+        <img class="wave_icon" src="images/Sine.svg" alt="" aria-hidden="true" draggable="false">
+        Sine
+        </button>
+
+        <button type="button" class="pulse active" data-wave="pulse" aria-pressed="true">
+        <img class="wave_icon" src="images/Pulse.svg" alt="" aria-hidden="true" draggable="false">
+        Pulse
+        </button>
+
+        <button type="button" class="sawtooth" data-wave="sawtooth" aria-pressed="false">
+        <img class="wave_icon" src="images/Sawtooth.svg" alt="" aria-hidden="true" draggable="false">
+        Sawtooth
+        </button>
+
+        <button type="button" class="triangle" data-wave="triangle" aria-pressed="false">
+        <img class="wave_icon" src="images/Triangle.svg" alt="" aria-hidden="true" draggable="false">
+        Triangle
+        </button>
+    </div>
+    </div>
+
+    <div class="effects">
+        <h3>03 / EFFECTS</h3>
+
+    <div class="effect_controls">
+    <label class="effect">
+        <span>Chorus</span>
+        <span class="dial">
+        <input type="range" min="0" max="1" step="0.25" value="0.25">
+        </span>
+        <output>0.25</output>
+    </label>
+
+    <label class="effect">
+        <span>Delay</span>
+        <span class="dial">
+        <input type="range" min="0" max="1" step="0.25" value="0.25">
+        </span>
+        <output>0.25</output>
+    </label>
+
+    <label class="effect">
+        <span>Reverb</span>
+        <span class="dial">
+        <input type="range" min="0" max="1" step="0.25" value="0.50">
+        </span>
+        <output>0.50</output>
+    </label>
+    </div>
+    </div>
+</section>
+    <div class="center_column">
+        <section class="panel connect_panel" aria-label="Выбор канала">
+            <div class="angels_portrait" aria-hidden="true">
+                <img class="all-angels" src="images/all-angels-light.svg" alt="" draggable="false">
+
+                <img class="angel_overlay angel_overlay_left" src="images/leftAngel.svg" alt="" draggable="false">
+
+                <img class="angel_overlay angel_overlay_center" src="images/CenterAngel.svg" alt="" draggable="false">
+
+                <img class="angel_overlay angel_overlay_right" src="images/RightAngel.svg" alt="" draggable="false">
+            </div>
+
+            <h2 class="connect_title">sound.connect(you);</h2>
+            <p class="connect_description">SELECT CHANNEL</p>
+            <div class="channel_buttons" role="group" aria-label="Канал">
+                <button type="button" class="channel_button" data-channel="left" aria-pressed="false">Left</button>
+                <button type="button" class="channel_button active" data-channel="center" aria-pressed="true">Center</button>
+                <button type="button" class="channel_button" data-channel="right" aria-pressed="false">Right</button>
+            </div>
+        </section>
+
+        <section class="panel noise_03" aria-labelledby="title_03">
+            <header class="panel_header">
+                <p class="badge">03</p>
+                <div>
+                    <h2 id="title_03">noise_03</h2>
+                    <p class="description">CENTER / AUXILIARY</p>
+                </div>
+            </header>
+
+            <div class="aux_body">
+                <div class="aux_main">
+                    <div class="aux_envelope">
+                        <label class="slider aux_sustain">
+                            <span>Sustain</span>
+                            <output>50 %</output>
+                            <input type="range" min="0" max="100" step="25" value="50" data-unit="%">
+                        </label>
+
+                        <label class="slider aux_release">
+                            <span>Release</span>
+                            <output>1.25 s</output>
+                            <input type="range" min="0" max="5" step="1.25" value="1.25" data-unit="s">
+                        </label>
+                    </div>
+
+                    <div class="aux_waveform">
+                        <h3>WAVEFORM</h3>
+
+                        <div class="wave_buttons">
+                            <button type="button" data-wave="sine" aria-pressed="false">
+                                <img class="wave_icon" src="images/Sine.svg" alt="" aria-hidden="true" draggable="false">
+                                Sine
+                            </button>
+
+                            <button type="button" class="active" data-wave="triangle" aria-pressed="true">
+                                <img class="wave_icon" src="images/Triangle.svg" alt="" aria-hidden="true" draggable="false">
+                                Tri
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="aux_note">// less noise? more signal?</p>
+                </div>
+
+                <div class="aux_effects">
+                    <label class="effect">
+                        <span>Chorus</span>
+                        <span class="dial">
+                            <input type="range" min="0" max="1" step="0.25" value="0.25">
+                        </span>
+                        <output>0.25</output>
+                    </label>
+
+                    <label class="effect">
+                        <span>Delay</span>
+                        <span class="dial">
+                            <input type="range" min="0" max="1" step="0.25" value="0.25">
+                        </span>
+                        <output>0.25</output>
+                    </label>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="panel noise_02" aria-labelledby="title_02">
+    <header class="panel_header">
+    <p class="badge">02</p>
+
+    <div>
+        <h2 id="title_02">noise_02</h2>
+        <p class="description">ENVELOPE / WAVE / FX</p>
+    </div>
+
+    <span class="status" aria-hidden="true"></span>
+    </header> 
+
+    <div class="envelope">
+        <h3>01 / ENVELOPE</h3>
+
+        <label class="slider">
+        <span>Attack</span>
+        <output>0.50 s</output>
+        <input type="range" min="0" max="2" step="0.5" value="0.5" data-unit="s">
+        </label>
+
+        <label class="slider">
+        <span>Decay</span>
+        <output>0.50 s</output>
+        <input type="range" min="0" max="2" step="0.5" value="0.5" data-unit="s">
+        </label>
+
+        <label class="slider">
+        <span>Sustain</span>
+        <output>50 %</output>
+        <input type="range" min="0" max="100" step="25" value="50" data-unit="%">
+        </label>
+
+        <label class="slider">
+        <span>Release</span>
+        <output>1.25 s</output>
+        <input type="range" min="0" max="5" step="1.25" value="1.25" data-unit="s">
+        </label>
+    </div>
+
+    <div class="waveform">
+        <h3>02 / WAVEFORM</h3>
+
+    <div class="wave_buttons">
+    <button type="button" class="sine active" data-wave="sine" aria-pressed="true">
+        <img class="wave_icon" src="images/Sine.svg" alt="" aria-hidden="true" draggable="false">
+        Sine
+    </button>
+
+    <button type="button" class="pulse" data-wave="pulse" aria-pressed="false">
+        <img class="wave_icon" src="images/Pulse.svg" alt="" aria-hidden="true" draggable="false">
+        Pulse
+    </button>
+
+    <button type="button" class="sawtooth" data-wave="sawtooth" aria-pressed="false">
+        <img class="wave_icon" src="images/Sawtooth.svg" alt="" aria-hidden="true" draggable="false">
+        Sawtooth
+    </button>
+
+    <button type="button" class="triangle" data-wave="triangle" aria-pressed="false">
+        <img class="wave_icon" src="images/Triangle.svg" alt="" aria-hidden="true" draggable="false">
+        Triangle
+    </button>
+    </div>
+    </div>
+
+    <div class="effects">
+        <h3>03 / EFFECTS</h3>
+
+        <div class="effect_controls">
+        <label class="effect">
+        <span>Chorus</span>
+        <span class="dial">
+            <input type="range" min="0" max="1" step="0.25" value="0.25">
+        </span>
+        <output>0.25</output>
+        </label>
+
+        <label class="effect">
+        <span>Delay</span>
+        <span class="dial">
+            <input type="range" min="0" max="1" step="0.25" value="0.25">
+        </span>
+        <output>0.25</output>
+        </label>
+
+        <label class="effect">
+        <span>Reverb</span>
+        <span class="dial">
+            <input type="range" min="0" max="1" step="0.25" value="0.50">
+        </span>
+        <output>0.50</output>
+        </label>
+        </div>
+    </div>
+    </section>
+    </div>
+
+    <section class="panel control_panel mixer_panel" lang="en" aria-labelledby="mixer_title">
+        <header class="panel_header mixer_header">
+            <p class="badge">05</p>
+            <div>
+                <h2 id="mixer_title">Live Mixer</h2>
+                <p class="description">CHANNEL CONTROL</p>
+            </div>
+        </header>
+
+        <div class="mixer_channels">
+            <div class="mixer_channel" data-channel="left" role="group" aria-labelledby="mixer_left">
+                <h3 id="mixer_left">LEFT / MELODY</h3>
+                <label class="mixer_slider">
+                    <span>Level</span>
+                    <input type="range" name="level" min="0" max="100" value="65">
+                </label>
+                <label class="mixer_slider">
+                    <span>PAN</span>
+                    <input type="range" name="pan" min="-100" max="100" value="0">
+                </label>
+                <div class="mixer_actions">
+                    <button type="button" class="mixer_button" data-action="solo" aria-pressed="false">Solo</button>
+                    <button type="button" class="mixer_button" data-action="mute" aria-pressed="false">Mute</button>
+                </div>
+            </div>
+
+            <div class="mixer_channel" data-channel="center" role="group" aria-labelledby="mixer_center">
+                <h3 id="mixer_center">CENTER / HARMONY</h3>
+                <label class="mixer_slider">
+                    <span>Level</span>
+                    <input type="range" name="level" min="0" max="100" value="65">
+                </label>
+                <label class="mixer_slider">
+                    <span>PAN</span>
+                    <input type="range" name="pan" min="-100" max="100" value="0">
+                </label>
+                <div class="mixer_actions">
+                    <button type="button" class="mixer_button" data-action="solo" aria-pressed="false">Solo</button>
+                    <button type="button" class="mixer_button" data-action="mute" aria-pressed="false">Mute</button>
+                </div>
+            </div>
+
+            <div class="mixer_channel" data-channel="right" role="group" aria-labelledby="mixer_right">
+                <h3 id="mixer_right">RIGHT / RHYTHM</h3>
+                <label class="mixer_slider">
+                    <span>Level</span>
+                    <input type="range" name="level" min="0" max="100" value="65">
+                </label>
+                <label class="mixer_slider">
+                    <span>PAN</span>
+                    <input type="range" name="pan" min="-100" max="100" value="0">
+                </label>
+                <div class="mixer_actions">
+                    <button type="button" class="mixer_button" data-action="solo" aria-pressed="false">Solo</button>
+                    <button type="button" class="mixer_button" data-action="mute" aria-pressed="false">Mute</button>
+                </div>
+            </div>
+        </div>
+        <label class="mixer_slider master_volume">
+            <span>Master Volume</span>
+            <input type="range" name="master-volume" min="0" max="100" value="55">
+        </label>
+    </section>
+    <section class="panel control_panel sequencer_panel" lang="en" aria-labelledby="sequencer_title">
+        <header class="panel_header">
+            <p class="badge">07</p>
+            <div>
+                <h2 id="sequencer_title">Step sequencer</h2>
+                <p class="description">16-STEP PATTERN</p>
+            </div>
+            <label class="pattern_field pattern_angel">
+                <span>ANGEL</span>
+                <select name="angel">
+                    <option value="left">Left / Melody</option>
+                    <option value="center" selected>Center / Harmony</option>
+                    <option value="right">Right / Rhythm</option>
+                </select>
+            </label>
+        </header>
+
+        <div class="pattern_steps" id="pattern_steps" role="group" aria-label="Pattern steps">
+            <button type="button" class="pattern_step" aria-pressed="true">01</button>
+            <button type="button" class="pattern_step" aria-pressed="false">02</button>
+            <button type="button" class="pattern_step" aria-pressed="false">03</button>
+            <button type="button" class="pattern_step" aria-pressed="true">04</button>
+            <button type="button" class="pattern_step" aria-pressed="true">05</button>
+            <button type="button" class="pattern_step" aria-pressed="false">06</button>
+            <button type="button" class="pattern_step" aria-pressed="false">07</button>
+            <button type="button" class="pattern_step" aria-pressed="false">08</button>
+            <button type="button" class="pattern_step" aria-pressed="false">09</button>
+            <button type="button" class="pattern_step" aria-pressed="true">10</button>
+            <button type="button" class="pattern_step" aria-pressed="false">11</button>
+            <button type="button" class="pattern_step" aria-pressed="false">12</button>
+            <button type="button" class="pattern_step" aria-pressed="false">13</button>
+            <button type="button" class="pattern_step" aria-pressed="false">14</button>
+            <button type="button" class="pattern_step" aria-pressed="true">15</button>
+            <button type="button" class="pattern_step" aria-pressed="false">16</button>
+        </div>
+
+        <div class="pattern_settings">
+            <label class="pattern_field">
+                <span>ROOT NOTE</span>
+                <select name="root-note">
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C" selected>C</option>
+                    <option value="D">D</option>
+                    <option value="E">E</option>
+                    <option value="F">F</option>
+                    <option value="G">G</option>
+                </select>
+            </label>
+
+            <label class="pattern_field">
+                <span>OCTAVE</span>
+                <select name="octave">
+                    <option value="0">0</option>
+                    <option value="1" selected>+1</option>
+                    <option value="2">+2</option>
+                </select>
+            </label>
+
+            <button type="button" class="pattern_play" aria-controls="pattern_steps">Play pattern</button>
+        </div>
+    </section>
+    </main>
+</body>
+</html>
